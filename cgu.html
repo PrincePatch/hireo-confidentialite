@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hireo — Conditions d'utilisation / Terms of service</title>
+<script>
+// Choix de la langue AVANT l'affichage (pas de clignotement) :
+// 1. ?lang=xx l'emporte (l'application ou la Play Console peuvent le passer) ;
+// 2. sinon les langues du navigateur, comparees sur deux lettres ;
+// 3. sinon l'anglais.
+// Le texte n'existe qu'en francais et en anglais, comme dans l'application :
+// de, es, it et pt recoivent l'anglais, precede de la phrase de l'application
+// qui le dit. Sans JavaScript, les deux versions restent affichees l'une sous
+// l'autre et la page demeure lisible.
+(function(){
+  var LANGUES = ['fr','en','de','es','it','pt'];
+  var l = '';
+  try { l = (new URLSearchParams(location.search).get('lang') || '').slice(0,2).toLowerCase(); } catch (e) {}
+  if (LANGUES.indexOf(l) < 0) {
+    l = '';
+    var dispo = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+    for (var i = 0; i < dispo.length && !l; i++) {
+      var p = String(dispo[i]).slice(0,2).toLowerCase();
+      if (LANGUES.indexOf(p) > -1) l = p;
+    }
+  }
+  window.HIREO_LANGUE = l || 'en';
+  var texte = window.HIREO_LANGUE === 'fr' ? 'fr' : 'en';
+  document.documentElement.className = 'l-' + texte;
+  document.documentElement.lang = texte;
+})();
+</script>
+<style>
+  :root{ --ink:#111418; --muted:#5b6470; --line:#e6e8eb; --bg:#ffffff; --accent:#2563EB; --card:#f7f8fa; }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;font-size:16px}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 22px 80px}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:8px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:40px;height:40px;border-radius:11px;background:var(--accent);
+    display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .logo svg{width:24px;height:24px}
+  h1{font-size:26px;margin:0;letter-spacing:-.3px;line-height:1.25}
+  .langs{margin:18px 0 6px}
+  .langs button{border:1px solid var(--line);background:#fff;color:var(--ink);
+    padding:6px 14px;border-radius:999px;font-size:14px;cursor:pointer;margin-right:8px;font-family:inherit}
+  .langs button.actif{background:var(--accent);color:#fff;border-color:var(--accent)}
+  h2{font-size:15.5px;letter-spacing:.3px;margin:34px 0 8px;padding-top:6px;line-height:1.4}
+  h2 .n{color:var(--accent);font-weight:700;margin-right:2px}
+  p{margin:11px 0}
+  p,li{color:var(--ink)}
+  .editeur{color:var(--muted)}
+  a{color:var(--accent);word-break:break-word}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:18px 0 6px}
+  .note p{margin:0}
+  footer{margin-top:48px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13.5px}
+  footer span{display:block}
+  .hidden{display:none}
+  /* Une seule version affichee quand JavaScript a choisi la langue. */
+  html.l-fr .en-only, html.l-en .fr-only{display:none}
+  /* Sans JavaScript : les deux versions, separees par un filet. */
+  html:not(.l-fr):not(.l-en) #en{border-top:1px solid var(--line);margin-top:44px;padding-top:6px}
+</style>
+<noscript><style>.langs{display:none}</style></noscript>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M6 15c-.83 0-1.58.34-2.12.88C2.7 17.06 2 22 2 22s4.94-.7 6.12-1.88A2.996 2.996 0 0 0 6 15zm.71 3.71c-.28.28-2.17.76-2.17.76s.47-1.88.76-2.17c.17-.19.42-.3.7-.3a1.003 1.003 0 0 1 .71 1.71zm10.71-5.06c6.36-6.36 4.24-11.31 4.24-11.31S16.71.22 10.35 6.58l-2.49-.5a2.03 2.03 0 0 0-1.81.55L2 10.69l5 2.14L11.17 17l2.14 5 4.05-4.05c.47-.47.68-1.15.55-1.81l-.49-2.49zM15 11c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>
+      </span>
+      <div>
+        <h1 id="titre">Conditions d'utilisation · Terms of service — Hireo</h1>
+      </div>
+    </div>
+    <div class="langs">
+      <button id="btnFr" onclick="setLang('fr')">Français</button>
+      <button id="btnEn" onclick="setLang('en')">English</button>
+    </div>
+    <div id="avis" class="note hidden">
+      <p lang="de" data-avis="de" class="hidden">Die rechtlichen Texte liegen auf Französisch und Englisch vor. Hier wird die englische Fassung angezeigt.</p>
+      <p lang="es" data-avis="es" class="hidden">Los textos legales están redactados en francés y en inglés. Aquí se muestra la versión en inglés.</p>
+      <p lang="it" data-avis="it" class="hidden">I testi legali sono redatti in francese e in inglese. Qui è riportata la versione inglese.</p>
+      <p lang="pt" data-avis="pt" class="hidden">Os textos legais estão redigidos em francês e em inglês. Aqui é apresentada a versão em inglês.</p>
+    </div>
+  </header>
+
+  <!-- ============================ FR ============================ -->
+  <!-- Texte recopie tel quel de la cle cguTexte (App/lib/l10n/app_fr.arb). -->
+  <main id="fr" class="fr-only" lang="fr">
+    <p>Les présentes conditions générales d'utilisation régissent l'accès à l'application mobile Hireo et son utilisation. En installant ou en utilisant Hireo, vous les acceptez sans réserve.</p>
+    <p class="editeur">Éditeur : Florian Thibault.<br>
+    Contact : <a href="mailto:support.app.bv@gmail.com">support.app.bv@gmail.com</a></p>
+
+    <h2><span class="n">1.</span> OBJET DU SERVICE</h2>
+    <p>Hireo est une application mobile d'aide à la recherche d'emploi. Elle permet d'importer un CV, de définir des critères de recherche, de consulter des offres d'emploi provenant de sources tierces, de les noter par rapport à votre profil, de préparer des contenus de candidature à l'aide d'une intelligence artificielle et de suivre vos candidatures. Hireo est un outil d'assistance : il ne garantit ni entretien, ni embauche, ni résultat d'aucune sorte.</p>
+
+    <h2><span class="n">2.</span> COMPTE ET ACCÈS</h2>
+    <p>Certaines fonctionnalités, notamment celles reposant sur l'intelligence artificielle et la sauvegarde de vos candidatures, nécessitent une connexion avec un compte Google. Vous êtes responsable de la confidentialité de vos identifiants et de toute activité réalisée depuis votre compte. Vous devez être âgé d'au moins 16 ans, ou disposer de l'autorisation de votre représentant légal, pour utiliser Hireo.</p>
+
+    <h2><span class="n">3.</span> ABONNEMENTS ET FACTURATION</h2>
+    <p>Hireo propose une offre gratuite et des abonnements payants (Essentiel, Pro, Illimité) qui débloquent des fonctionnalités supplémentaires et augmentent les quotas d'usage. Les abonnements sont souscrits, facturés, renouvelés et résiliés exclusivement via Google Play Billing, selon les conditions de Google Play. Le renouvellement est automatique jusqu'à résiliation depuis votre compte Google Play. Les prix affichés dans l'application proviennent de Google Play et incluent les taxes applicables. Les demandes de remboursement relèvent de la politique de Google Play.</p>
+
+    <h2><span class="n">4.</span> QUOTAS D'USAGE</h2>
+    <p>Chaque niveau d'abonnement ouvre droit à un nombre limité de recherches et d'actions assistées par intelligence artificielle, par jour, par semaine ou par mois selon la fonctionnalité et le forfait souscrit. Ces quotas protègent le service contre les usages abusifs et en maîtrisent le coût. Ils peuvent être ajustés, avec information préalable dans l'application. Tout contournement des quotas, automatisation ou usage abusif du service peut entraîner la suspension de l'accès.</p>
+
+    <h2><span class="n">5.</span> CONTENUS GÉNÉRÉS PAR INTELLIGENCE ARTIFICIELLE</h2>
+    <p>Les lettres, e-mails, messages, relances, analyses, suggestions et notations produits par Hireo sont générés automatiquement par un modèle d'intelligence artificielle tiers (Google Gemini). Ils sont fournis sans aucune garantie d'exactitude, d'exhaustivité ou de pertinence et peuvent contenir des erreurs ou des affirmations inexactes. Vous êtes seul responsable de la relecture, de la correction et de la validation de tout contenu avant son envoi ou sa diffusion, ainsi que de la véracité des informations que vous communiquez à un employeur. Vous vous engagez à ne pas utiliser le service pour produire des contenus trompeurs, diffamatoires ou illicites.</p>
+
+    <h2><span class="n">6.</span> OFFRES D'EMPLOI ET SOURCES TIERCES</h2>
+    <p>Les offres affichées proviennent de job boards et d'agrégateurs tiers. Hireo n'en est ni l'auteur ni l'éditeur et ne contrôle ni leur exactitude, ni leur disponibilité, ni leur mise à jour, ni leur retrait. Une offre peut être pourvue, modifiée ou supprimée sans préavis. Les scores et analyses affichés sont indicatifs et ne préjugent pas des chances réelles d'obtenir un poste.</p>
+
+    <h2><span class="n">7.</span> OBLIGATIONS DE L'UTILISATEUR</h2>
+    <p>Vous vous engagez à utiliser Hireo conformément à la loi et aux présentes conditions, à ne fournir que des informations exactes vous concernant, à ne pas porter atteinte aux droits de tiers, à ne pas tenter d'accéder au service par des moyens non prévus, à ne pas le décompiler, le perturber ni en extraire massivement les données, et à ne pas envoyer de messages non sollicités en masse depuis les fonctionnalités de relance.</p>
+
+    <h2><span class="n">8.</span> PROPRIÉTÉ INTELLECTUELLE</h2>
+    <p>L'application, sa marque, son interface et ses composants restent la propriété de leur éditeur. Vous conservez la propriété des contenus que vous importez (CV, lettres, notes). Vous accordez à l'éditeur le droit strictement limité de traiter ces contenus pour fournir le service, dans les conditions décrites par la politique de confidentialité.</p>
+
+    <h2><span class="n">9.</span> DISPONIBILITÉ DU SERVICE</h2>
+    <p>Le service est fourni en l'état et selon sa disponibilité. Il peut être interrompu pour maintenance, mise à jour, ou en raison d'une défaillance des services tiers dont il dépend (Google, agrégateurs d'offres, fournisseurs d'intelligence artificielle, réseaux). Certaines fonctionnalités nécessitent une connexion Internet.</p>
+
+    <h2><span class="n">10.</span> LIMITATION DE RESPONSABILITÉ</h2>
+    <p>Dans les limites permises par la loi, l'éditeur ne saurait être tenu responsable des dommages indirects, de la perte de chance, de la perte d'une opportunité professionnelle, de la perte de données, ni des conséquences d'un contenu généré par intelligence artificielle que vous auriez envoyé sans relecture. Aucune stipulation des présentes ne limite les droits impératifs dont vous disposez en qualité de consommateur.</p>
+
+    <h2><span class="n">11.</span> DONNÉES PERSONNELLES</h2>
+    <p>Le traitement de vos données personnelles est décrit dans la politique de confidentialité, accessible depuis les paramètres de l'application, qui fait partie intégrante des présentes conditions.</p>
+
+    <h2><span class="n">12.</span> RÉSILIATION</h2>
+    <p>Vous pouvez cesser d'utiliser Hireo à tout moment, résilier votre abonnement depuis Google Play et supprimer vos données ou votre compte depuis l'écran Confidentialité. L'éditeur peut suspendre ou résilier l'accès en cas de manquement grave aux présentes conditions, notamment en cas de fraude ou d'usage abusif.</p>
+
+    <h2><span class="n">13.</span> MODIFICATION DES CONDITIONS</h2>
+    <p>Les présentes conditions peuvent être modifiées, notamment pour tenir compte d'évolutions techniques ou légales. La version applicable est celle affichée dans l'application au moment de son utilisation.</p>
+
+    <h2><span class="n">14.</span> DROIT APPLICABLE</h2>
+    <p>Les présentes conditions sont soumises au droit français. En cas de litige, une solution amiable sera recherchée en priorité en écrivant à <a href="mailto:support.app.bv@gmail.com">support.app.bv@gmail.com</a> À défaut d'accord, les tribunaux français sont compétents, sous réserve des règles protectrices applicables aux consommateurs.</p>
+  </main>
+
+  <!-- ============================ EN ============================ -->
+  <!-- Texte recopie tel quel de la cle cguTexte (App/lib/l10n/app_en.arb). -->
+  <main id="en" class="en-only" lang="en">
+    <p>These terms of service govern access to and use of the Hireo mobile app. By installing or using Hireo, you accept them in full.</p>
+    <p class="editeur">Publisher: Florian Thibault.<br>
+    Contact: <a href="mailto:support.app.bv@gmail.com">support.app.bv@gmail.com</a></p>
+
+    <h2><span class="n">1.</span> PURPOSE OF THE SERVICE</h2>
+    <p>Hireo is a mobile app that supports your job search. It lets you import a resume, define search criteria, browse job postings from third-party sources, score them against your profile, prepare application content using artificial intelligence, and track your applications. Hireo is an assistance tool: it guarantees no interview, no hiring and no result of any kind.</p>
+
+    <h2><span class="n">2.</span> ACCOUNT AND ACCESS</h2>
+    <p>Some features, in particular those relying on artificial intelligence and the backup of your applications, require signing in with a Google account. You are responsible for keeping your credentials confidential and for any activity carried out from your account. You must be at least 16 years old, or have your legal guardian's permission, to use Hireo.</p>
+
+    <h2><span class="n">3.</span> SUBSCRIPTIONS AND BILLING</h2>
+    <p>Hireo offers a free tier and paid subscriptions (Essential, Pro, Unlimited) that unlock additional features and raise usage quotas. Subscriptions are purchased, billed, renewed and cancelled exclusively through Google Play Billing, under the Google Play terms. Renewal is automatic until you cancel from your Google Play account. Prices shown in the app come from Google Play and include applicable taxes. Refund requests are handled under the Google Play policy.</p>
+
+    <h2><span class="n">4.</span> USAGE QUOTAS</h2>
+    <p>Each subscription tier grants a limited number of searches and artificial-intelligence-assisted actions, per day, per week or per month depending on the feature and the plan purchased. These quotas protect the service against abuse and keep its cost under control. They may be adjusted, with prior notice in the app. Any circumvention of the quotas, automation or abusive use of the service may lead to suspension of access.</p>
+
+    <h2><span class="n">5.</span> CONTENT GENERATED BY ARTIFICIAL INTELLIGENCE</h2>
+    <p>The cover letters, emails, messages, follow-ups, analyses, suggestions and scores produced by Hireo are generated automatically by a third-party artificial intelligence model (Google Gemini). They are provided with no guarantee of accuracy, completeness or relevance and may contain errors or inaccurate statements. You alone are responsible for reviewing, correcting and validating any content before sending or publishing it, and for the truthfulness of the information you provide to an employer. You agree not to use the service to produce misleading, defamatory or unlawful content.</p>
+
+    <h2><span class="n">6.</span> JOB POSTINGS AND THIRD-PARTY SOURCES</h2>
+    <p>The job postings displayed come from third-party job boards and aggregators. Hireo is neither their author nor their publisher and does not control their accuracy, availability, freshness or removal. A posting may be filled, changed or withdrawn without notice. The scores and analyses shown are indicative and do not predict your actual chances of getting a position.</p>
+
+    <h2><span class="n">7.</span> USER OBLIGATIONS</h2>
+    <p>You agree to use Hireo in compliance with the law and with these terms, to provide only accurate information about yourself, not to infringe third-party rights, not to attempt to access the service by unintended means, not to decompile or disrupt it or extract its data in bulk, and not to send unsolicited bulk messages through the follow-up features.</p>
+
+    <h2><span class="n">8.</span> INTELLECTUAL PROPERTY</h2>
+    <p>The app, its brand, its interface and its components remain the property of their publisher. You retain ownership of the content you import (resumes, letters, notes). You grant the publisher the strictly limited right to process this content in order to provide the service, under the conditions described in the privacy policy.</p>
+
+    <h2><span class="n">9.</span> SERVICE AVAILABILITY</h2>
+    <p>The service is provided as is and as available. It may be interrupted for maintenance or updates, or because of a failure of the third-party services it relies on (Google, job aggregators, artificial intelligence providers, networks). Some features require an Internet connection.</p>
+
+    <h2><span class="n">10.</span> LIMITATION OF LIABILITY</h2>
+    <p>To the extent permitted by law, the publisher cannot be held liable for indirect damages, loss of opportunity, loss of a professional opportunity, loss of data, or the consequences of artificial-intelligence-generated content that you sent without reviewing it. Nothing in these terms limits the mandatory rights you have as a consumer.</p>
+
+    <h2><span class="n">11.</span> PERSONAL DATA</h2>
+    <p>The processing of your personal data is described in the privacy policy, available from the app settings, which forms an integral part of these terms.</p>
+
+    <h2><span class="n">12.</span> TERMINATION</h2>
+    <p>You may stop using Hireo at any time, cancel your subscription from Google Play, and delete your data or your account from the Privacy screen. The publisher may suspend or terminate access in the event of a serious breach of these terms, in particular fraud or abusive use.</p>
+
+    <h2><span class="n">13.</span> CHANGES TO THE TERMS</h2>
+    <p>These terms may be amended, in particular to reflect technical or legal developments. The applicable version is the one displayed in the app at the time you use it.</p>
+
+    <h2><span class="n">14.</span> GOVERNING LAW</h2>
+    <p>These terms are governed by French law. In the event of a dispute, an amicable solution will be sought first by writing to <a href="mailto:support.app.bv@gmail.com">support.app.bv@gmail.com</a> Failing agreement, the French courts have jurisdiction, subject to the protective rules applicable to consumers.</p>
+  </main>
+
+  <footer>
+    <span class="fr-only" lang="fr">Hireo — Conditions d'utilisation · <a href="confidentialite.html">Politique de confidentialité</a> · Contact : <a href="mailto:support.app.bv@gmail.com">support.app.bv@gmail.com</a></span>
+    <span class="en-only" lang="en">Hireo — Terms of service · <a href="confidentialite.html">Privacy Policy</a> · Contact: <a href="mailto:support.app.bv@gmail.com">support.app.bv@gmail.com</a></span>
+  </footer>
+</div>
+
+<script>
+  var TITRES = { fr: "Conditions d'utilisation — Hireo", en: "Terms of service — Hireo" };
+  var ONGLETS = { fr: "Hireo — Conditions d'utilisation", en: "Hireo — Terms of service" };
+  function setLang(l){
+    var texte = l === 'fr' ? 'fr' : 'en';
+    document.documentElement.className = 'l-' + texte;
+    document.documentElement.lang = texte;
+    document.getElementById('btnFr').classList.toggle('actif', texte === 'fr');
+    document.getElementById('btnEn').classList.toggle('actif', texte === 'en');
+    document.getElementById('titre').textContent = TITRES[texte];
+    document.title = ONGLETS[texte];
+    // Phrase de l'application pour de, es, it, pt (texte anglais affiche).
+    var avis = document.querySelectorAll('[data-avis]'), un = false;
+    for (var i = 0; i < avis.length; i++){
+      var ok = avis[i].getAttribute('data-avis') === l;
+      avis[i].classList.toggle('hidden', !ok);
+      if (ok) un = true;
+    }
+    document.getElementById('avis').classList.toggle('hidden', !un);
+  }
+  setLang(window.HIREO_LANGUE || 'en');
+</script>
+</body>
+</html>
